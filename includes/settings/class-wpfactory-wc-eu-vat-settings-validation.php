@@ -2,7 +2,7 @@
 /**
  * EU VAT for WooCommerce - Validation Section Settings
  *
- * @version 4.7.0
+ * @version 4.8.4
  * @since   1.5.0
  *
  * @author  WPFactory
@@ -29,7 +29,7 @@ class WPFactory_WC_EU_VAT_Settings_Validation extends WPFactory_WC_EU_VAT_Settin
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.6.6
+	 * @version 4.8.4
 	 * @since   1.5.0
 	 *
 	 * @todo    (feature) Message if customer's check for IP location country has failed!
@@ -369,7 +369,12 @@ class WPFactory_WC_EU_VAT_Settings_Validation extends WPFactory_WC_EU_VAT_Settin
 				'desc_tip' => sprintf(
 					/* Translators: %s: Error codes. */
 					__( 'This will accept the VAT number if VIES is not available for error codes: %s.', 'eu-vat-for-woocommerce' ),
-					'<code>MS_UNAVAILABLE</code>, <code>GLOBAL_MAX_CONCURRENT_REQ</code>, <code>MS_MAX_CONCURRENT_REQ</code>'
+					'<code>' .
+						implode(
+							'</code>, <code>',
+							wpfactory_wc_eu_vat_get_temporary_vies_error_codes()
+						) .
+					'</code>'
 				),
 				'desc'     => __( 'Yes', 'eu-vat-for-woocommerce' ),
 				'id'       => 'alg_wc_eu_vat_validate_vies_not_available',

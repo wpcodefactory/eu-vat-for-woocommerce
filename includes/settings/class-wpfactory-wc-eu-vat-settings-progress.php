@@ -2,7 +2,7 @@
 /**
  * EU VAT for WooCommerce - Progress Section Settings
  *
- * @version 4.7.0
+ * @version 4.8.4
  * @since   4.2.3
  *
  * @author  WPFactory
@@ -29,7 +29,7 @@ class WPFactory_WC_EU_VAT_Settings_Progress extends WPFactory_WC_EU_VAT_Settings
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.7.0
+	 * @version 4.8.4
 	 * @since   4.2.3
 	 */
 	function get_settings() {
@@ -147,6 +147,18 @@ class WPFactory_WC_EU_VAT_Settings_Progress extends WPFactory_WC_EU_VAT_Settings
 				'desc_tip' => __( 'Message on VIES error. If you want to customize the message using CSS, please use class <code>wpfactory-wc-eu-vat-not-valid-vies-error</code>', 'eu-vat-for-woocommerce' ),
 				'id'       => 'alg_wc_eu_vat_progress_text_validation_vies_error',
 				'default'  => __( 'VAT accepted due to VIES error: %vies_error%. The admin will check the VAT validation again and proceed accordingly.', 'eu-vat-for-woocommerce' ),
+				'type'     => 'text',
+				'css'      => 'width:100%;',
+			),
+			array(
+				'title'    => __( 'Validation unavailable message', 'eu-vat-for-woocommerce' ),
+				'desc_tip' => sprintf(
+					/* Translators: %s: Class name. */
+					__( 'Message when the VAT validation service (VIES or VAT Sense) is temporarily unavailable. If you want to customize the message using CSS, please use class %s', 'eu-vat-for-woocommerce' ),
+					'<code>wpfactory-wc-eu-vat-not-valid-vies-unavailable</code>'
+				),
+				'id'       => 'alg_wc_eu_vat_progress_text_validation_unavailable',
+				'default'  => __( 'VAT validation is temporarily unavailable. Please try again.', 'eu-vat-for-woocommerce' ),
 				'type'     => 'text',
 				'css'      => 'width:100%;',
 			),

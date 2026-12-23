@@ -2,16 +2,16 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: EU/UK VAT Validation Manager for WooCommerce 4.8.3\n"
+"Project-Id-Version: EU/UK VAT Validation Manager for WooCommerce 4.8.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eu-vat-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:42:55+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:27:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: eu-vat-for-woocommerce\n"
 
 #. Plugin Name of the plugin
@@ -87,15 +87,15 @@ msgid "Let Customer Decide:"
 msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-admin.php:251
-#: includes/class-wpfactory-wc-eu-vat-core.php:497
+#: includes/class-wpfactory-wc-eu-vat-core.php:523
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:134
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:219
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:239
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:273
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:308
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:132
-#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:155
-#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:163
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:167
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:175
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:51
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:59
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:67
@@ -108,7 +108,7 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:319
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:327
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:362
-#: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:374
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:379
 msgid "Yes"
 msgstr ""
 
@@ -127,10 +127,10 @@ msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-admin.php:306
 #: includes/blocks/wpfactory-wc-eu-vat-blocks-initialize.php:77
-#: includes/class-wpfactory-wc-eu-vat-core.php:294
-#: includes/class-wpfactory-wc-eu-vat-core.php:295
-#: includes/class-wpfactory-wc-eu-vat-core.php:664
-#: includes/class-wpfactory-wc-eu-vat-core.php:666
+#: includes/class-wpfactory-wc-eu-vat-core.php:320
+#: includes/class-wpfactory-wc-eu-vat-core.php:321
+#: includes/class-wpfactory-wc-eu-vat-core.php:690
+#: includes/class-wpfactory-wc-eu-vat-core.php:692
 #: includes/class-wpfactory-wc-eu-vat-customer-meta-field.php:48
 #: includes/class-wpfactory-wc-eu-vat-display.php:86
 #: includes/class-wpfactory-wc-eu-vat-display.php:153
@@ -242,22 +242,22 @@ msgid "Customer EU VAT Number"
 msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-meta-boxes.php:239
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:930
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:993
 msgid "Business Name"
 msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-meta-boxes.php:243
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:933
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:996
 msgid "Business Address"
 msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-meta-boxes.php:247
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:936
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:999
 msgid "Country Code"
 msgstr ""
 
 #: includes/admin/class-wpfactory-wc-eu-vat-meta-boxes.php:251
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:939
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:1002
 msgid "VAT Number"
 msgstr ""
 
@@ -323,13 +323,13 @@ msgid "No taxes found in this period"
 msgstr ""
 
 #: includes/blocks/class-wpfactory-wc-eu-vat-checkout-block.php:203
-#: includes/class-wpfactory-wc-eu-vat-core.php:569
+#: includes/class-wpfactory-wc-eu-vat-core.php:595
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:317
 msgid "I don't have a VAT ID"
 msgstr ""
 
 #: includes/blocks/class-wpfactory-wc-eu-vat-checkout-block.php:217
-#: includes/class-wpfactory-wc-eu-vat-core.php:594
+#: includes/class-wpfactory-wc-eu-vat-core.php:620
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:348
 msgid "I have a valid VAT but not exempted"
 msgstr ""
@@ -351,107 +351,108 @@ msgstr ""
 msgid "VAT SHIFTED"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:494
+#: includes/class-wpfactory-wc-eu-vat-core.php:520
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:212
 msgid "You didn't set your VAT ID. Are you sure you want to continue?"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:498
+#: includes/class-wpfactory-wc-eu-vat-core.php:524
 msgid "No"
 msgstr ""
 
 #. Translators: %s: Country code.
-#: includes/class-wpfactory-wc-eu-vat-core.php:921
-#: includes/class-wpfactory-wc-eu-vat-core.php:1400
-#, php-format
+#: includes/class-wpfactory-wc-eu-vat-core.php:947
+#: includes/class-wpfactory-wc-eu-vat-core.php:1447
 msgid "Error: Country by IP does not match (%s)"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1182
+#: includes/class-wpfactory-wc-eu-vat-core.php:1208
 msgid "Invalid VAT format."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1190
+#: includes/class-wpfactory-wc-eu-vat-core.php:1216
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:78
 msgid "VAT is required."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1208
+#: includes/class-wpfactory-wc-eu-vat-core.php:1234
 msgid "Success: VAT ID valid. VAT validation skipped for the selected country"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1235
+#: includes/class-wpfactory-wc-eu-vat-core.php:1261
 msgid "Success: VAT ID valid. Matched with prevalidated VAT numbers"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1272
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:496
+#: includes/class-wpfactory-wc-eu-vat-core.php:1299
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:555
 msgid "Success: VAT ID is valid"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1282
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:358
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:506
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:751
+#: includes/class-wpfactory-wc-eu-vat-core.php:1309
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:420
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:561
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:814
 msgid "Error: VAT ID not valid"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1332
+#: includes/class-wpfactory-wc-eu-vat-core.php:1365
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:149
 msgid "VAT accepted due to VIES error: %vies_error%. The admin will check the VAT validation again and proceed accordingly."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1357
+#: includes/class-wpfactory-wc-eu-vat-core.php:1380
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:161
+msgid "VAT validation is temporarily unavailable. Please try again."
+msgstr ""
+
+#: includes/class-wpfactory-wc-eu-vat-core.php:1404
 msgid "VAT preserved for this billing country"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1423
+#: includes/class-wpfactory-wc-eu-vat-core.php:1470
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:97
 msgid "Wrong billing country."
 msgstr ""
 
 #. Translators: %s: Billing country.
-#: includes/class-wpfactory-wc-eu-vat-core.php:1430
+#: includes/class-wpfactory-wc-eu-vat-core.php:1477
 #: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:132
-#, php-format
 msgid "Error: Country code does not match (%s)"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1454
+#: includes/class-wpfactory-wc-eu-vat-core.php:1501
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:105
 msgid "Different shipping & billing countries."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1471
+#: includes/class-wpfactory-wc-eu-vat-core.php:1518
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:117
 msgid "Shipping country matches store base country."
 msgstr ""
 
 #. Translators: %company_name% - The registered company name from VAT validation
-#: includes/class-wpfactory-wc-eu-vat-core.php:1520
+#: includes/class-wpfactory-wc-eu-vat-core.php:1567
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:125
-#, php-format
 msgid "VAT is valid, but registered to %company_name%."
 msgstr ""
 
 #. Translators: %s: Company name.
-#: includes/class-wpfactory-wc-eu-vat-core.php:1527
-#, php-format
+#: includes/class-wpfactory-wc-eu-vat-core.php:1574
 msgid "Error: Company name does not match (%s)"
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1569
+#: includes/class-wpfactory-wc-eu-vat-core.php:1616
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:62
 msgid "VAT is valid."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1575
+#: includes/class-wpfactory-wc-eu-vat-core.php:1622
 #: includes/class-wpfactory-wc-eu-vat-sign-up-form.php:104
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:70
 msgid "VAT is not valid."
 msgstr ""
 
-#: includes/class-wpfactory-wc-eu-vat-core.php:1709
+#: includes/class-wpfactory-wc-eu-vat-core.php:1756
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:83
 msgid "<strong>EU VAT Number</strong> is not valid."
 msgstr ""
@@ -470,13 +471,11 @@ msgstr ""
 
 #. Translators: %s: VAT ID.
 #: includes/class-wpfactory-wc-eu-vat-customer-meta-field.php:201
-#, php-format
 msgid "%s VAT ID is valid."
 msgstr ""
 
 #. Translators: %s: VAT ID.
 #: includes/class-wpfactory-wc-eu-vat-customer-meta-field.php:203
-#, php-format
 msgid "%s VAT ID is not valid."
 msgstr ""
 
@@ -505,52 +504,67 @@ msgid "EU/UK VAT Validation Manager"
 msgstr ""
 
 #. Translators: %s: allow_url_fopen.
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:218
-#, php-format
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:274
 msgid "Error: %s is disabled"
 msgstr ""
 
-#. Translators: %s: Error message or code.
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:246
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:797
-#, php-format
-msgid "Error: VAT ID not valid (%s)"
+#. Translators: %s: Error message.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:299
+msgid "Error: VIES connection failed (%s)"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:275
-msgid "Error: No response"
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:329
+msgid "Error: VIES No Response"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:321
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:778
+#. Translators: %s: JSON error message.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:356
+msgid "Error: VIES returned an invalid response (%s)"
+msgstr ""
+
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:390
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:841
 msgid "Success: VAT ID valid"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:385
+#. Translators: %s: Error code.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:408
+msgid "Error: VIES unavailable (%s)"
+msgstr ""
+
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:450
 msgid "Error: SoapClient class does not exist"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:476
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:537
 msgid "Error: Result is not set"
 msgstr ""
 
 #. Translators: %s: Error message.
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:532
-#, php-format
-msgid "Error: Exception: %s"
-msgstr ""
-
-#. Translators: %s: Error message.
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:564
-#, php-format
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:585
 msgid "Error: SoapFault: %s"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:720
+#. Translators: %s: Error message.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:609
+msgid "Error: Exception: %s"
+msgstr ""
+
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:761
 msgid "Error: \"VAT Sense\" key not set"
 msgstr ""
 
-#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:831
+#. Translators: %s: Error message.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:786
+msgid "Error: \"VAT Sense\" connection failed (%s)"
+msgstr ""
+
+#. Translators: %s: Error message or code.
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:860
+msgid "Error: VAT ID not valid (%s)"
+msgstr ""
+
+#: includes/functions/wpfactory-wc-eu-vat-functions-validation.php:894
 msgid "Error: Something went wrong"
 msgstr ""
 
@@ -636,13 +650,11 @@ msgstr ""
 
 #. Translators: %s: Field ID.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:94
-#, php-format
 msgid "Field ID used for EU VAT: %s."
 msgstr ""
 
 #. Translators: %s: Tool link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:101
-#, php-format
 msgid "Tool for adding EU country standard VAT rates: %s."
 msgstr ""
 
@@ -652,7 +664,6 @@ msgstr ""
 
 #. Translators: %s: Report link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:110
-#, php-format
 msgid "EU VAT report: %s."
 msgstr ""
 
@@ -662,13 +673,11 @@ msgstr ""
 
 #. Translators: %s: Site link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:119
-#, php-format
 msgid "You can use shortcodes in field label, placeholder, description and all messages options, e.g.: %s."
 msgstr ""
 
 #. Translators: %s: Site link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:126
-#, php-format
 msgid "Plugin description on %s."
 msgstr ""
 
@@ -686,13 +695,11 @@ msgstr ""
 
 #. Translators: %s: Shortcode example.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:153
-#, php-format
 msgid "%s can be used to show English messages, similar to other languages you have."
 msgstr ""
 
 #. Translators: %s: Shortcode example.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-admin.php:160
-#, php-format
 msgid "%s can be used as a fallback for non-defined languages."
 msgstr ""
 
@@ -711,7 +718,6 @@ msgstr ""
 
 #. Translators: %s: Logs link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-advanced.php:49
-#, php-format
 msgid "Log will be added to %s. We recommend disabling it after troubleshooting."
 msgstr ""
 
@@ -820,7 +826,6 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-compatibility.php:47
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-compatibility.php:73
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-compatibility.php:87
-#, php-format
 msgid "Enables compatibility with the %s plugin."
 msgstr ""
 
@@ -928,7 +933,6 @@ msgstr ""
 
 #. Translators: %s: Priority list.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:102
-#, php-format
 msgid "Here are the default fields priorities: %s"
 msgstr ""
 
@@ -1050,7 +1054,6 @@ msgstr ""
 
 #. translators: %s is example CSS selectors
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:201
-#, php-format
 msgid "Add CSS selector(s) for extra payment buttons (e.g., PayPal, Apple Pay). Separate multiple selectors with commas, e.g.: %s"
 msgstr ""
 
@@ -1083,7 +1086,6 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:266
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:189
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:210
-#, php-format
 msgid "You will need %s plugin to enable this option."
 msgstr ""
 
@@ -1163,13 +1165,11 @@ msgstr ""
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:370
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:155
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:337
-#, php-format
 msgid "Enter country codes as comma separated list, e.g., %s."
 msgstr ""
 
 #. Translators: %s: Country list.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:373
-#, php-format
 msgid "to show field for EU VAT countries only enter: %s"
 msgstr ""
 
@@ -1223,7 +1223,6 @@ msgstr ""
 
 #. Translators: %s: Placeholder name.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-general.php:456
-#, php-format
 msgid "Placeholder: %s."
 msgstr ""
 
@@ -1325,7 +1324,6 @@ msgstr ""
 
 #. Translators: %s: Class name.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:113
-#, php-format
 msgid "Message on Shipping country matches store base country. If you want to customize the message using CSS, please use class %s"
 msgstr ""
 
@@ -1366,14 +1364,23 @@ msgid "Message on VIES error. If you want to customize the message using CSS, pl
 msgstr ""
 
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:154
+msgid "Validation unavailable message"
+msgstr ""
+
+#. Translators: %s: Class name.
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:157
+msgid "Message when the VAT validation service (VIES or VAT Sense) is temporarily unavailable. If you want to customize the message using CSS, please use class %s"
+msgstr ""
+
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:166
 msgid "Hide messages on preserved countries list"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:161
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:173
 msgid "Remove validation color"
 msgstr ""
 
-#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:162
+#: includes/settings/class-wpfactory-wc-eu-vat-settings-progress.php:174
 msgid "Remove the validation color from the VAT field (this may depend on the theme)."
 msgstr ""
 
@@ -1419,7 +1426,6 @@ msgstr ""
 
 #. Translators: %s: Placeholder name.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:77
-#, php-format
 msgid "Replaced value: %s"
 msgstr ""
 
@@ -1461,7 +1467,6 @@ msgstr ""
 
 #. Translators: %s: Settings path.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:127
-#, php-format
 msgid "Country for \"Base (i.e., store) country\" option is set in \"%s\"."
 msgstr ""
 
@@ -1592,7 +1597,6 @@ msgstr ""
 
 #. Translators: %s: Site link.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:300
-#, php-format
 msgid "Get your key at %s."
 msgstr ""
 
@@ -1662,7 +1666,6 @@ msgstr ""
 
 #. Translators: %s: Error codes.
 #: includes/settings/class-wpfactory-wc-eu-vat-settings-validation.php:371
-#, php-format
 msgid "This will accept the VAT number if VIES is not available for error codes: %s."
 msgstr ""
 

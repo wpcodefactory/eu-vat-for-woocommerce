@@ -3,12 +3,14 @@
  * Plugin Name: EU/UK VAT Validation Manager for WooCommerce
  * Plugin URI: https://wpfactory.com/item/eu-vat-for-woocommerce/
  * Description: Manage EU VAT in WooCommerce. Beautifully.
- * Version: 4.8.3
+ * Version: 4.8.4
  * Author: WPFactory
  * Author URI: https://wpfactory.com/
+ * Requires PHP: 7.4
+ * Requires at least: 6.1
  * Text Domain: eu-vat-for-woocommerce
  * Domain Path: /langs
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
  * Requires Plugins: woocommerce
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -38,10 +40,19 @@ if ( 'eu-vat-for-woocommerce.php' === basename( __FILE__ ) ) {
 	}
 }
 
-defined( 'WPFACTORY_WC_EU_VAT_VERSION' ) || define( 'WPFACTORY_WC_EU_VAT_VERSION', '4.8.3' );
+/**
+ * Plugin version.
+ */
+defined( 'WPFACTORY_WC_EU_VAT_VERSION' ) || define( 'WPFACTORY_WC_EU_VAT_VERSION', '4.8.4' );
 
+/**
+ * Plugin file.
+ */
 defined( 'WPFACTORY_WC_EU_VAT_FILE' ) || define( 'WPFACTORY_WC_EU_VAT_FILE', __FILE__ );
 
+/**
+ * Require main plugin class.
+ */
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-wpfactory-wc-eu-vat.php';
 
 if ( ! function_exists( 'wpfactory_wc_eu_vat' ) ) {
@@ -59,7 +70,7 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat' ) ) {
 }
 
 /**
- * plugins_loaded.
+ * Initialize the plugin.
  *
  * @version 4.7.0
  */

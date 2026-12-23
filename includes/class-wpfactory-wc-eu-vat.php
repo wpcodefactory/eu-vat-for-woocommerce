@@ -2,7 +2,7 @@
 /**
  * EU VAT for WooCommerce - Main Class
  *
- * @version 4.7.0
+ * @version 4.8.4
  * @since   1.0.0
  *
  * @author  WPFactory
@@ -18,8 +18,8 @@ final class WPFactory_WC_EU_VAT {
 	 * Plugin version.
 	 *
 	 * @version 4.7.0
-	 * @since 1.0.0
-	 * @var   string
+	 * @since   1.0.0
+	 * @var     string
 	 */
 	public $version = WPFACTORY_WC_EU_VAT_VERSION;
 
@@ -215,7 +215,7 @@ final class WPFactory_WC_EU_VAT {
 	/**
 	 * move_wc_settings_tab_to_wpfactory_menu.
 	 *
-	 * @version 4.7.0
+	 * @version 4.8.4
 	 * @since   3.1.0
 	 */
 	function move_wc_settings_tab_to_wpfactory_menu() {
@@ -235,7 +235,8 @@ final class WPFactory_WC_EU_VAT {
 			'menu_title'         => __( 'EU VAT', 'eu-vat-for-woocommerce' ),
 			'page_title'         => __( 'EU/UK VAT Validation Manager', 'eu-vat-for-woocommerce' ),
 			'plugin_icon'        => array(
-				'url' => 'https://ps.w.org/eu-vat-for-woocommerce/assets/icon.svg?rev=2969433',
+				'get_url_method'    => 'wporg_plugins_api',
+				'wporg_plugin_slug' => 'eu-vat-for-woocommerce',
 			),
 		) );
 

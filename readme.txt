@@ -1,9 +1,8 @@
 === EU/UK VAT Validation Manager for WooCommerce ===
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, aegkr
 Tags: EU VAT, UK VAT, tax, vat validation, VAT
-Requires at least: 6.1
-Tested up to: 7.1
-Stable tag: 4.8.3
+Tested up to: 7.2
+Stable tag: 4.8.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -393,10 +392,20 @@ Once activated, access the plugin's settings by navigating to the â€œWPFactoryâ€
 
 == Changelog ==
 
+= 4.8.4 - 23/12/2026 =
+* Fix - Validation - Keep shipping VAT - Fixed shipping VAT not matching between the cart and the order totals.
+* Fix - Fixed VAT numbers being marked as invalid when VIES/VAT Sense is temporarily unavailable. Failed attempts are no longer cached.
+* Dev - Added the `wpfactory_wc_eu_vat_vat_api_connection_timeout` filter.
+* Dev - Plugin icon retrieval method updated.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Tested up to: 7.2.
+* WC tested up to: 11.4.
+* Requires PHP: 7.4.
+
 = 4.8.3 - 23/11/2026 =
-* WC tested up to: 11.3.
 * Dev - WPFactory Admin Menu - Library updated (to v1.1.4).
 * Dev - WPFactory Cross-Selling - Library updated (to v1.1.7).
+* WC tested up to: 11.3.
 
 = 4.8.2 - 04/10/2026 =
 * Fix - General - Payment Methods - Mollie payment gateway titles not displaying correctly.

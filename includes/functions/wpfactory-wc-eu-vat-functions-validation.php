@@ -2,7 +2,7 @@
 /**
  * EU VAT for WooCommerce - Functions - Validation
  *
- * @version 4.8.0
+ * @version 4.8.4
  * @since   1.0.0
  *
  * @author  WPFactory
@@ -167,11 +167,61 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_parse_vat' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wpfactory_wc_eu_vat_get_temporary_vies_error_codes' ) ) {
+	/**
+	 * wpfactory_wc_eu_vat_get_temporary_vies_error_codes.
+	 *
+	 * @version 4.8.4
+	 * @since   4.8.4
+	 */
+	function wpfactory_wc_eu_vat_get_temporary_vies_error_codes() {
+		return array(
+			'SERVICE_UNAVAILABLE',
+			'MS_UNAVAILABLE',
+			'TIMEOUT',
+			'VAT_BLOCKED',
+			'IP_BLOCKED',
+			'GLOBAL_MAX_CONCURRENT_REQ',
+			'GLOBAL_MAX_CONCURRENT_REQ_TIME',
+			'MS_MAX_CONCURRENT_REQ',
+			'MS_MAX_CONCURRENT_REQ_TIME',
+		);
+	}
+}
+
+if ( ! function_exists( 'wpfactory_wc_eu_vat_is_temporary_vies_error' ) ) {
+	/**
+	 * wpfactory_wc_eu_vat_is_temporary_vies_error.
+	 *
+	 * @version 4.8.4
+	 * @since   4.8.4
+	 */
+	function wpfactory_wc_eu_vat_is_temporary_vies_error( $error_message ) {
+		return in_array(
+			strtoupper( trim( (string) $error_message ) ),
+			wpfactory_wc_eu_vat_get_temporary_vies_error_codes(),
+			true
+		);
+	}
+}
+
+if ( ! function_exists( 'wpfactory_wc_eu_vat_is_vies_error_code' ) ) {
+	/**
+	 * wpfactory_wc_eu_vat_is_vies_error_code.
+	 *
+	 * @version 4.8.4
+	 * @since   4.8.4
+	 */
+	function wpfactory_wc_eu_vat_is_vies_error_code( $error_message ) {
+		return 1 === preg_match( '/^[A-Z][A-Z0-9_]*$/', strtoupper( trim( (string) $error_message ) ) );
+	}
+}
+
 if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 	/**
 	 * wpfactory_wc_eu_vat_validate_vat_no_soap.
 	 *
-	 * @version 4.7.0
+	 * @version 4.8.4
 	 * @since   1.0.0
 	 *
 	 * @return  mixed: bool on successful checking, null otherwise
@@ -207,10 +257,16 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 			);
 		}
 
+		$log_context = array(
+			'Country' => $country_code,
+			'VAT ID'  => $vat_number,
+			'Method'  => $method,
+		);
+
 		switch ( $method ) {
 			case 'file_get_contents':
 				if ( ini_get( 'allow_url_fopen' ) ) {
-					$response = file_get_contents( $api_url );
+					$response = @file_get_contents( $api_url );
 				} else {
 					wpfactory_wc_eu_vat_debug_log(
 						sprintf(
@@ -218,11 +274,7 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 							__( 'Error: %s is disabled', 'eu-vat-for-woocommerce' ),
 							'allow_url_fopen'
 						),
-						array(
-							'Country' => $country_code,
-							'VAT ID'  => $vat_number,
-							'Method'  => $method,
-						)
+						$log_context
 					);
 
 					return null;
@@ -231,6 +283,7 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 
 			default: // 'curl'
 				$args = array(
+					'timeout'   => apply_filters( 'wpfactory_wc_eu_vat_vat_api_connection_timeout', 10 ),
 					'sslverify' => ! apply_filters(
 						'alg_wc_eu_vat_validation_curl_disable_ssl',
 						false
@@ -242,15 +295,16 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 
 					wpfactory_wc_eu_vat_debug_log(
 						sprintf(
-							/* Translators: %s: Error message or code. */
-							__( 'Error: VAT ID not valid (%s)', 'eu-vat-for-woocommerce' ),
+							/* Translators: %s: Error message. */
+							__( 'Error: VIES connection failed (%s)', 'eu-vat-for-woocommerce' ),
 							$remote_response->get_error_message()
 						),
-						array(
-							'Country' => $country_code,
-							'VAT ID'  => $vat_number,
-							'Method'  => $method,
-						)
+						$log_context
+					);
+
+					wpfactory_wc_eu_vat_session_set(
+						'wpfactory_wc_eu_vat_vies_error_message',
+						$remote_response->get_error_message()
 					);
 
 					return null;
@@ -272,13 +326,11 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 		if ( ! $response ) {
 
 			wpfactory_wc_eu_vat_debug_log(
-				__( 'Error: No response', 'eu-vat-for-woocommerce' ),
-				array(
-					'Country' => $country_code,
-					'VAT ID'  => $vat_number,
-					'Method'  => $method,
-				)
+				__( 'Error: VIES No Response', 'eu-vat-for-woocommerce' ),
+				$log_context
 			);
+
+			wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', 'NO_RESPONSE' );
 
 			return null;
 		}
@@ -294,6 +346,23 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 
 		// Decode response
 		$decoded_result = json_decode( $response, true );
+
+		// Non-JSON response
+		if ( ! is_array( $decoded_result ) ) {
+
+			wpfactory_wc_eu_vat_debug_log(
+				sprintf(
+					/* Translators: %s: JSON error message. */
+					__( 'Error: VIES returned an invalid response (%s)', 'eu-vat-for-woocommerce' ),
+					json_last_error_msg()
+				),
+				$log_context
+			);
+
+			wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', 'INVALID_RESPONSE' );
+
+			return null;
+		}
 
 		// Valid VAT
 		if (
@@ -319,47 +388,37 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_no_soap' ) ) {
 
 			wpfactory_wc_eu_vat_debug_log(
 				__( 'Success: VAT ID valid', 'eu-vat-for-woocommerce' ),
-				array(
-					'Country' => $country_code,
-					'VAT ID'  => $vat_number,
-				)
+				$log_context
 			);
 
 			return true;
 
 		}
 
+		$user_error = ! empty( $decoded_result['userError'] ) ? $decoded_result['userError'] : '';
+
 		// VIES service errors
 		if (
-			! empty( $decoded_result['userError'] ) &&
-			in_array(
-				$decoded_result['userError'],
-				array(
-					'MS_UNAVAILABLE',
-					'GLOBAL_MAX_CONCURRENT_REQ',
-					'MS_MAX_CONCURRENT_REQ',
-				),
-				true
-			)
+			'' !== $user_error &&
+			wpfactory_wc_eu_vat_is_temporary_vies_error( $user_error )
 		) {
-			if ( 'yes' === get_option( 'alg_wc_eu_vat_validate_vies_not_available', 'no' ) ) {
-				// Accept
-				wpfactory_wc_eu_vat_session_set(
-					'wpfactory_wc_eu_vat_vies_error_message',
-					$decoded_result['userError']
-				);
-				return false;
-			}
+			wpfactory_wc_eu_vat_debug_log(
+				sprintf(
+					/* Translators: %s: Error code. */
+					__( 'Error: VIES unavailable (%s)', 'eu-vat-for-woocommerce' ),
+					$user_error
+				),
+				$log_context
+			);
+
+			wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', $user_error );
 
 			return null;
 		}
 
 		wpfactory_wc_eu_vat_debug_log(
 			__( 'Error: VAT ID not valid', 'eu-vat-for-woocommerce' ),
-			array(
-				'Country' => $country_code,
-				'VAT ID'  => $vat_number,
-			)
+			$log_context
 		);
 
 		return false;
@@ -370,12 +429,18 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_soap' ) ) {
 	/**
 	 * wpfactory_wc_eu_vat_validate_vat_soap.
 	 *
-	 * @version 4.8.0
+	 * @version 4.8.4
 	 * @since   1.0.0
 	 *
 	 * @return  mixed: bool on successful checking, null otherwise
 	 */
 	function wpfactory_wc_eu_vat_validate_vat_soap( $country_code, $vat_number, $billing_company ) {
+		$log_context = array(
+			'Country' => $country_code,
+			'VAT ID'  => $vat_number,
+			'Method'  => 'soap',
+		);
+
 		try {
 
 			// Check if SOAP is available
@@ -383,11 +448,7 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_soap' ) ) {
 
 				wpfactory_wc_eu_vat_debug_log(
 					__( 'Error: SoapClient class does not exist', 'eu-vat-for-woocommerce' ),
-					array(
-						'Country' => $country_code,
-						'VAT ID'  => $vat_number,
-						'Method'  => 'soap',
-					)
+					$log_context
 				);
 
 				return null;
@@ -474,12 +535,10 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_soap' ) ) {
 
 				wpfactory_wc_eu_vat_debug_log(
 					__( 'Error: Result is not set', 'eu-vat-for-woocommerce' ),
-					array(
-						'Country' => $country_code,
-						'VAT ID'  => $vat_number,
-						'Method'  => 'soap',
-					)
+					$log_context
 				);
+
+				wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', 'NO_RESPONSE' );
 
 				return null;
 			}
@@ -494,21 +553,13 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_soap' ) ) {
 
 				wpfactory_wc_eu_vat_debug_log(
 					__( 'Success: VAT ID is valid', 'eu-vat-for-woocommerce' ),
-					array(
-						'Country' => $country_code,
-						'VAT ID'  => $vat_number,
-						'Method'  => 'soap',
-					)
+					$log_context
 				);
 				$result = true;
 			} else {
 				wpfactory_wc_eu_vat_debug_log(
 					__( 'Error: VAT ID not valid', 'eu-vat-for-woocommerce' ),
-					array(
-						'Country' => $country_code,
-						'VAT ID'  => $vat_number,
-						'Method'  => 'soap',
-					)
+					$log_context
 				);
 				$result = null;
 			}
@@ -524,61 +575,51 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_soap' ) ) {
 
 			return $result;
 
-		} catch ( Exception $exception ) {
-
-			wpfactory_wc_eu_vat_debug_log(
-				sprintf(
-					/* Translators: %s: Error message. */
-					__( 'Error: Exception: %s', 'eu-vat-for-woocommerce' ),
-					trim( $exception->getMessage() )
-				),
-				array(
-					'Country' => $country_code,
-					'VAT ID'  => $vat_number,
-					'Method'  => 'soap',
-				)
-			);
-
-			if ( 'yes' === get_option( 'alg_wc_eu_vat_validate_vies_not_available', 'no' ) ) {
-				$accepted_exception = array(
-					'MS_UNAVAILABLE',
-					'GLOBAL_MAX_CONCURRENT_REQ',
-					'MS_MAX_CONCURRENT_REQ',
-				);
-				if ( in_array( $exception->getMessage(), $accepted_exception ) ) {
-					wpfactory_wc_eu_vat_session_set(
-						'wpfactory_wc_eu_vat_vies_error_message',
-						$exception->getMessage()
-					);
-					return false;
-				}
-			}
-
-			return null;
-
 		} catch ( SoapFault $fault ) {
+
+			$error_message = trim( $fault->getMessage() );
 
 			wpfactory_wc_eu_vat_debug_log(
 				sprintf(
 					/* Translators: %s: Error message. */
 					__( 'Error: SoapFault: %s', 'eu-vat-for-woocommerce' ),
-					trim( $fault->getMessage() )
+					$error_message
 				),
-				array(
-					'Country' => $country_code,
-					'VAT ID'  => $vat_number,
-					'Method'  => 'soap',
-				)
+				$log_context
 			);
 
-			if ( $fault->faultcode >= 500 && $fault->faultcode < 600 ) {
-				// Custom handling for 5xx errors
-				if ( 'yes' === get_option( 'alg_wc_eu_vat_validate_vies_not_available', 'no' ) ) {
-					// Accept the VAT number if VIES is not available
-					wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', $fault->getMessage() );
-					return false;
-				}
+			if (
+				wpfactory_wc_eu_vat_is_vies_error_code( $error_message ) &&
+				! wpfactory_wc_eu_vat_is_temporary_vies_error( $error_message )
+			) {
+				return null;
 			}
+
+			wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', $error_message );
+
+			return null;
+
+		} catch ( Exception $exception ) {
+
+			$error_message = trim( $exception->getMessage() );
+
+			wpfactory_wc_eu_vat_debug_log(
+				sprintf(
+					/* Translators: %s: Error message. */
+					__( 'Error: Exception: %s', 'eu-vat-for-woocommerce' ),
+					$error_message
+				),
+				$log_context
+			);
+
+			if (
+				wpfactory_wc_eu_vat_is_vies_error_code( $error_message ) &&
+				! wpfactory_wc_eu_vat_is_temporary_vies_error( $error_message )
+			) {
+				return null;
+			}
+
+			wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_vies_error_message', $error_message );
 
 			return null;
 		}
@@ -698,7 +739,7 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_vatsense' ) ) {
 	 * E.g.: AU: 69074966466 (69 074 966 466) (SUNCORP CORPORATE SERVICES PTY LTD) (https://abr.business.gov.au/)
 	 * E.g.: NO: NO975534707 (ROLLS-ROYCE AB) (https://www.brreg.no/en/)
 	 *
-	 * @version 4.7.0
+	 * @version 4.8.4
 	 * @since   4.3.2
 	 *
 	 * @return  mixed: bool on successful checking, null otherwise
@@ -731,11 +772,33 @@ if ( ! function_exists( 'wpfactory_wc_eu_vat_validate_vat_vatsense' ) ) {
 		$res = wp_remote_get(
 			"https://api.vatsense.com/1.0/validate?vat_number={$country_code}{$vat_number}",
 			array(
+				'timeout' => apply_filters( 'wpfactory_wc_eu_vat_vat_api_connection_timeout', 10 ),
 				'headers' => array(
 					'Authorization' => 'Basic ' . base64_encode( "user:{$key}" ),
 				),
 			)
 		);
+
+		if ( is_wp_error( $res ) ) {
+			wpfactory_wc_eu_vat_debug_log(
+				sprintf(
+					/* Translators: %s: Error message. */
+					__( 'Error: "VAT Sense" connection failed (%s)', 'eu-vat-for-woocommerce' ),
+					$res->get_error_message()
+				),
+				array(
+					'Country' => $country_code,
+					'VAT ID'  => $vat_number,
+				)
+			);
+
+			wpfactory_wc_eu_vat_session_set(
+				'wpfactory_wc_eu_vat_vies_error_message',
+				$res->get_error_message()
+			);
+
+			return null;
+		}
 
 		if ( ! empty( $res['response']['code'] ) ) {
 			switch ( $res['response']['code'] ) {

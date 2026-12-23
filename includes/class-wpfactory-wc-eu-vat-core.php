@@ -2,7 +2,7 @@
 /**
  * EU VAT for WooCommerce - Core Class
  *
- * @version 4.8.2
+ * @version 4.8.4
  * @since   1.0.0
  *
  * @author  WPFactory
@@ -67,7 +67,7 @@ class WPFactory_WC_EU_VAT_Core {
 	/**
 	 * Constructor.
 	 *
-	 * @version 4.7.9
+	 * @version 4.8.4
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) "eu vat number" to "eu vat"?
@@ -177,6 +177,12 @@ class WPFactory_WC_EU_VAT_Core {
 			array( $this, 'keep_shipping_vat' )
 		);
 
+		// Shipping rates depend on the VAT exemption state
+		add_filter(
+			'woocommerce_cart_shipping_packages',
+			array( $this, 'add_vat_exempt_to_shipping_packages' )
+		);
+
 		// Customer meta field
 		require_once plugin_dir_path( __FILE__ ) . 'class-wpfactory-wc-eu-vat-customer-meta-field.php';
 
@@ -220,7 +226,7 @@ class WPFactory_WC_EU_VAT_Core {
 	/**
 	 * keep_shipping_vat.
 	 *
-	 * @version 4.3.9
+	 * @version 4.8.4
 	 * @since   4.3.9
 	 */
 	function keep_shipping_vat( $is_exempt ) {
@@ -240,14 +246,34 @@ class WPFactory_WC_EU_VAT_Core {
 		// Disable VAT exemption for the customer
 		WC()->customer->set_is_vat_exempt( false );
 
-		// Set all cart product tax statuses to "None"
+		// Set all cart product tax statuses to "Shipping" (i.e., tax shipping only)
 		foreach ( WC()->cart->get_cart() as $cart_item ) {
 			$product             = $cart_item['data'];
 			$price_excluding_tax = wc_get_price_excluding_tax( $product );
 			$product->set_price( $price_excluding_tax );
-			$product->set_tax_status( 'none' );
+			$product->set_tax_status( 'shipping' );
 		}
 
+	}
+
+	/**
+	 * add_vat_exempt_to_shipping_packages.
+	 *
+	 * @version 4.8.4
+	 * @since   4.8.4
+	 */
+	function add_vat_exempt_to_shipping_packages( $packages ) {
+		if ( empty( WC()->customer ) ) {
+			return $packages;
+		}
+
+		$is_vat_exempt = ( WC()->customer->get_is_vat_exempt() ? 'yes' : 'no' );
+
+		foreach ( $packages as $package_key => $package ) {
+			$packages[ $package_key ]['wpfactory_wc_eu_vat_exempt'] = $is_vat_exempt;
+		}
+
+		return $packages;
 	}
 
 	/**
@@ -894,7 +920,7 @@ class WPFactory_WC_EU_VAT_Core {
 	/**
 	 * check_and_save_eu_vat.
 	 *
-	 * @version 4.7.4
+	 * @version 4.8.4
 	 * @since   1.7.1
 	 *
 	 * @todo    (dev) use in `WPFactory_WC_EU_VAT_AJAX::ajax_vat_validate()`
@@ -937,7 +963,7 @@ class WPFactory_WC_EU_VAT_Core {
 		}
 
 		if (
-			! $is_valid &&
+			null === $is_valid &&
 			null !== $this->get_error_vies_unavailable()
 		) {
 			$is_valid = true;
@@ -1112,7 +1138,7 @@ class WPFactory_WC_EU_VAT_Core {
 	/**
 	 * vat_validation.
 	 *
-	 * @version 4.8.2
+	 * @version 4.8.4
 	 * @since   4.5.9
 	 */
 	function vat_validation( $data, $force_recheck = false ) {
@@ -1261,7 +1287,8 @@ class WPFactory_WC_EU_VAT_Core {
 
 				$cache_is_fresh = (
 					$cached_vat_number === $vat_number &&
-					$cached_country === $billing_country
+					$cached_country === $billing_country &&
+					null !== $cached_is_valid
 				);
 
 				if ( $cache_is_fresh && ! $force_recheck ) {
@@ -1297,10 +1324,16 @@ class WPFactory_WC_EU_VAT_Core {
 						$billing_company
 					);
 
-					// Update cache
-					wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_checked', $vat_number );
-					wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_to_check_country', $billing_country );
-					wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_valid', $is_vat_valid );
+					// Update cache only for definite results
+					if ( null !== $is_vat_valid ) {
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_checked', $vat_number );
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_to_check_country', $billing_country );
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_valid', $is_vat_valid );
+					} else {
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_checked', null );
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_to_check_country', null );
+						wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_valid', null );
+					}
 				}
 			}
 
@@ -1312,13 +1345,13 @@ class WPFactory_WC_EU_VAT_Core {
 
 			// VIES not available
 			if (
-				! $is_vat_valid &&
+				null === $is_vat_valid &&
 				null !== wpfactory_wc_eu_vat()->core->get_error_vies_unavailable()
 			) {
 				$is_validate   = true;
 				$is_vat_valid  = true;
 				$is_vat_exempt = true;
-				$css_class     .= ' wpfactory-wc-eu-vat-validation-failed';
+				$css_class     .= ' wpfactory-wc-eu-vat-not-valid-vies-error';
 				wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_details', null );
 
 				$vies_error = esc_html( wpfactory_wc_eu_vat()->core->get_error_vies_unavailable() );
@@ -1331,6 +1364,20 @@ class WPFactory_WC_EU_VAT_Core {
 							'alg_wc_eu_vat_progress_text_validation_vies_error',
 							__( 'VAT accepted due to VIES error: %vies_error%. The admin will check the VAT validation again and proceed accordingly.', 'eu-vat-for-woocommerce' )
 						)
+					)
+				);
+			} elseif ( null === $is_vat_valid ) {
+				// Validation service unavailable
+				$is_validate   = false;
+				$is_vat_valid  = false;
+				$is_vat_exempt = false;
+				$css_class    .= ' wpfactory-wc-eu-vat-not-valid-vies-unavailable';
+				wpfactory_wc_eu_vat_session_set( 'wpfactory_wc_eu_vat_details', null );
+
+				$messages = do_shortcode(
+					get_option(
+						'alg_wc_eu_vat_progress_text_validation_unavailable',
+						__( 'VAT validation is temporarily unavailable. Please try again.', 'eu-vat-for-woocommerce' )
 					)
 				);
 			}
